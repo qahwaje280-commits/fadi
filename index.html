@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز مدينة الأبطال</title>
+    <style>
+        /* أنماط CSS */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .developer {
+            font-size: 0.9rem;
+            color: #ecf0f1;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--secondary-color);
+        }
+        
+        .main-content {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            flex: 1;
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .content {
+            flex: 3;
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        table th, table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table th {
+            background-color: var(--light-color);
+            font-weight: bold;
+        }
+        
+        table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .stat-card p {
+            color: #777;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        .profit-loss {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .profit {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .loss {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .expense-category {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        /* تنسيقات خاصة للعرض على الأجهزة المحمولة */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <div class="logo">مركز مدينة الأبطال</div>
+                    <div class="developer">تم التطوير بواسطة فادي الشملتي 2025</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" data-tab="members">بيانات الأعضاء</a></li>
+                        <li><a href="#" data-tab="finance">الإيرادات والمصروفات</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="sidebar">
+                <h2>بحث سريع</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث باسم العضو...">
+                    <i>🔍</i>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3 id="totalMembers">0</h3>
+                        <p>إجمالي الأعضاء</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalIncome">0</h3>
+                        <p>إجمالي الإيرادات</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalExpenses">0</h3>
+                        <p>إجمالي المصروفات</p>
+                    </div>
+                </div>
+                
+                <div id="profitLoss" class="profit-loss">
+                    <!-- سيتم عرض الربح/الخسارة هنا -->
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- تبويب بيانات الأعضاء -->
+                <div id="members" class="tab-content active">
+                    <h2>بيانات الأعضاء</h2>
+                    
+                    <div class="form-group">
+                        <input type="text" id="memberSearch" placeholder="ابحث باسم العضو...">
+                    </div>
+                    
+                    <button class="btn" onclick="showAddMemberForm()">إضافة عضو جديد</button>
+                    
+                    <table id="membersTable">
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>تاريخ الاشتراك</th>
+                                <th>المبلغ المدفوع</th>
+                                <th>أيام الحضور</th>
+                                <th>درجة الحزام</th>
+                                <th>تاريخ الفحص الأخير</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersList">
+                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <!-- نموذج إضافة عضو جديد -->
+                    <div id="addMemberForm" style="display: none; margin-top: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+                        <h3>إضافة عضو جديد</h3>
+                        <form id="newMemberForm">
+                            <div class="form-group">
+                                <label for="memberName">اسم العضو</label>
+                                <input type="text" id="memberName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="memberJoinDate">تاريخ الاشتراك</label>
+                                <input type="date" id="memberJoinDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="memberPayment">المبلغ المدفوع (دينار أردني)</label>
+                                <input type="number" id="memberPayment" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="memberAttendance">أيام الحضور</label>
+                                <input type="number" id="memberAttendance" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="memberBelt">درجة الحزام</label>
+                                <select id="memberBelt" required>
+                                    <option value="أبيض">أبيض</option>
+                                    <option value="أصفر">أصفر</option>
+                                    <option value="أخضر">أخضر</option>
+                                    <option value="أزرق">أزرق</option>
+                                    <option value="بنفسجي">بنفسجي</option>
+                                    <option value="بني">بني</option>
+                                    <option value="أسود">أسود</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="memberExamDate">تاريخ الفحص الأخير</label>
+                                <input type="date" id="memberExamDate" required>
+                            </div>
+                            <button type="submit" class="btn">إضافة العضو</button>
+                            <button type="button" class="btn btn-danger" onclick="hideAddMemberForm()">إلغاء</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- تبويب الإيرادات والمصروفات -->
+                <div id="finance" class="tab-content">
+                    <h2>الإيرادات والمصروفات</h2>
+                    
+                    <div class="expense-category">
+                        <h3>إضافة مصروف جديد</h3>
+                        <form id="addExpenseForm">
+                            <div class="form-group">
+                                <label for="expenseAmount">المبلغ (دينار أردني)</label>
+                                <input type="number" id="expenseAmount" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseDate">التاريخ</label>
+                                <input type="date" id="expenseDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseCategory">نوع المصروف</label>
+                                <select id="expenseCategory" required>
+                                    <option value="rent">إيجار</option>
+                                    <option value="bills">فواتير</option>
+                                    <option value="other">أمور أخرى</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseDescription">الوصف</label>
+                                <input type="text" id="expenseDescription" required>
+                            </div>
+                            <button type="submit" class="btn">إضافة المصروف</button>
+                        </form>
+                    </div>
+                    
+                    <h3>إجمالي المصروفات حسب النوع</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نوع المصروف</th>
+                                <th>المبلغ الإجمالي</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesSummary">
+                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <h3>سجل المصروفات</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المبلغ</th>
+                                <th>التاريخ</th>
+                                <th>نوع المصروف</th>
+                                <th>الوصف</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesList">
+                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2025 مركز مدينة الأبطال - تم التطوير بواسطة فادي الشملتي</p>
+        </div>
+    </footer>
+
+    <script>
+        // نظام إدارة البيانات
+        const DataManager = {
+            // المفاتيح المستخدمة في localStorage
+            keys: {
+                MEMBERS: 'heroes_academy_members',
+                EXPENSES: 'heroes_academy_expenses'
+            },
+            
+            // حفظ بيانات الأعضاء
+            saveMembers: function(members) {
+                try {
+                    localStorage.setItem(this.keys.MEMBERS, JSON.stringify(members));
+                    return true;
+                } catch (error) {
+                    console.error('خطأ في حفظ بيانات الأعضاء:', error);
+                    return false;
+                }
+            },
+            
+            // جلب بيانات الأعضاء
+            getMembers: function() {
+                try {
+                    const membersData = localStorage.getItem(this.keys.MEMBERS);
+                    return membersData ? JSON.parse(membersData) : [];
+                } catch (error) {
+                    console.error('خطأ في جلب بيانات الأعضاء:', error);
+                    return [];
+                }
+            },
+            
+            // حفظ بيانات المصروفات
+            saveExpenses: function(expenses) {
+                try {
+                    localStorage.setItem(this.keys.EXPENSES, JSON.stringify(expenses));
+                    return true;
+                } catch (error) {
+                    console.error('خطأ في حفظ بيانات المصروفات:', error);
+                    return false;
+                }
+            },
+            
+            // جلب بيانات المصروفات
+            getExpenses: function() {
+                try {
+                    const expensesData = localStorage.getItem(this.keys.EXPENSES);
+                    return expensesData ? JSON.parse(expensesData) : [];
+                } catch (error) {
+                    console.error('خطأ في جلب بيانات المصروفات:', error);
+                    return [];
+                }
+            },
+            
+            // إنشاء معرف فريد
+            generateId: function(dataArray) {
+                return dataArray.length > 0 ? Math.max(...dataArray.map(item => item.id)) + 1 : 1;
+            }
+        };
+
+        // بيانات التطبيق
+        let members = DataManager.getMembers();
+        let expenses = DataManager.getExpenses();
+
+        // دالة لتحميل الأعضاء في الجدول
+        function loadMembers() {
+            const membersList = document.getElementById('membersList');
+            membersList.innerHTML = '';
+            
+            members.forEach(member => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${member.name}</td>
+                    <td>${member.joinDate}</td>
+                    <td>${member.payment} د.أ</td>
+                    <td>${member.attendanceDays}</td>
+                    <td>${member.beltLevel}</td>
+                    <td>${member.lastExamDate}</td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteMember(${member.id})">حذف</button>
+                    </td>
+                `;
+                membersList.appendChild(row);
+            });
+            
+            // تحديث الإحصائيات
+            updateStatistics();
+        }
+
+        // دالة لتحميل المصروفات
+        function loadExpenses() {
+            const expensesList = document.getElementById('expensesList');
+            expensesList.innerHTML = '';
+            
+            let totalExpenses = 0;
+            let rentTotal = 0;
+            let billsTotal = 0;
+            let otherTotal = 0;
+            
+            expenses.forEach(expense => {
+                totalExpenses += expense.amount;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${expense.amount} د.أ</td>
+                    <td>${expense.date}</td>
+                    <td>${getCategoryName(expense.category)}</td>
+                    <td>${expense.description}</td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteExpense(${expense.id})">حذف</button>
+                    </td>
+                `;
+                expensesList.appendChild(row);
+                
+                // تصنيف المصروفات حسب النوع
+                if (expense.category === 'rent') {
+                    rentTotal += expense.amount;
+                } else if (expense.category === 'bills') {
+                    billsTotal += expense.amount;
+                } else if (expense.category === 'other') {
+                    otherTotal += expense.amount;
+                }
+            });
+            
+            // تحديث ملخص المصروفات حسب التصنيف
+            const expensesSummary = document.getElementById('expensesSummary');
+            expensesSummary.innerHTML = `
+                <tr>
+                    <td>الإيجارات</td>
+                    <td>${rentTotal} د.أ</td>
+                </tr>
+                <tr>
+                    <td>الفواتير</td>
+                    <td>${billsTotal} د.أ</td>
+                </tr>
+                <tr>
+                    <td>أمور أخرى</td>
+                    <td>${otherTotal} د.أ</td>
+                </tr>
+            `;
+            
+            // تحديث الإحصائيات
+            updateStatistics();
+        }
+
+        // دالة لتحديث الإحصائيات
+        function updateStatistics() {
+            // إجمالي الأعضاء
+            document.getElementById('totalMembers').textContent = members.length;
+            
+            // إجمالي الإيرادات (مجموع المبالغ المدفوعة من الأعضاء)
+            const totalIncome = members.reduce((sum, member) => sum + member.payment, 0);
+            document.getElementById('totalIncome').textContent = totalIncome;
+            
+            // إجمالي المصروفات
+            const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+            document.getElementById('totalExpenses').textContent = totalExpenses;
+            
+            // حساب الربح/الخسارة
+            const profitLoss = totalIncome - totalExpenses;
+            const profitLossElement = document.getElementById('profitLoss');
+            
+            if (profitLoss > 0) {
+                profitLossElement.textContent = `الربح: ${profitLoss} د.أ`;
+                profitLossElement.className = 'profit-loss profit';
+            } else if (profitLoss < 0) {
+                profitLossElement.textContent = `الخسارة: ${Math.abs(profitLoss)} د.أ`;
+                profitLossElement.className = 'profit-loss loss';
+            } else {
+                profitLossElement.textContent = 'لا يوجد ربح أو خسارة';
+                profitLossElement.className = 'profit-loss';
+            }
+        }
+
+        // دالة للحصول على اسم التصنيف
+        function getCategoryName(category) {
+            switch(category) {
+                case 'rent': return 'إيجار';
+                case 'bills': return 'فواتير';
+                case 'other': return 'أمور أخرى';
+                default: return 'غير محدد';
+            }
+        }
+
+        // دالة لحذف مصروف
+        function deleteExpense(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المصروف؟')) {
+                expenses = expenses.filter(expense => expense.id !== id);
+                if (DataManager.saveExpenses(expenses)) {
+                    loadExpenses();
+                    alert('تم حذف المصروف بنجاح!');
+                } else {
+                    alert('حدث خطأ أثناء حذف المصروف!');
+                }
+            }
+        }
+
+        // دالة لحذف عضو
+        function deleteMember(id) {
+            if (confirm('هل أنت متأكد من حذف هذا العضو؟')) {
+                members = members.filter(member => member.id !== id);
+                if (DataManager.saveMembers(members)) {
+                    loadMembers();
+                    alert('تم حذف العضو بنجاح!');
+                } else {
+                    alert('حدث خطأ أثناء حذف العضو!');
+                }
+            }
+        }
+
+        // دالة للبحث عن الأعضاء
+        function searchMembers() {
+            const searchTerm = document.getElementById('memberSearch').value.toLowerCase();
+            const filteredMembers = members.filter(member => 
+                member.name.toLowerCase().includes(searchTerm)
+            );
+            
+            const membersList = document.getElementById('membersList');
+            membersList.innerHTML = '';
+            
+            filteredMembers.forEach(member => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${member.name}</td>
+                    <td>${member.joinDate}</td>
+                    <td>${member.payment} د.أ</td>
+                    <td>${member.attendanceDays}</td>
+                    <td>${member.beltLevel}</td>
+                    <td>${member.lastExamDate}</td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteMember(${member.id})">حذف</button>
+                    </td>
+                `;
+                membersList.appendChild(row);
+            });
+        }
+
+        // دالة لعرض نموذج إضافة عضو جديد
+        function showAddMemberForm() {
+            document.getElementById('addMemberForm').style.display = 'block';
+        }
+
+        // دالة لإخفاء نموذج إضافة عضو جديد
+        function hideAddMemberForm() {
+            document.getElementById('addMemberForm').style.display = 'none';
+            document.getElementById('newMemberForm').reset();
+        }
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل البيانات الأولية
+            loadMembers();
+            loadExpenses();
+            
+            // إضافة مستمعي الأحداث للتبويبات الرئيسية
+            document.querySelectorAll('nav a').forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // إزالة النشاط من جميع التبويبات
+                    document.querySelectorAll('nav a').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // إضافة النشاط للتبويب المحدد
+                    this.classList.add('active');
+                    document.getElementById(this.dataset.tab).classList.add('active');
+                });
+            });
+            
+            // إضافة مستمع حدث للبحث عن الأعضاء
+            document.getElementById('memberSearch').addEventListener('input', searchMembers);
+            
+            // إضافة مستمع حدث للنموذج لإضافة عضو جديد
+            document.getElementById('newMemberForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('memberName').value;
+                const joinDate = document.getElementById('memberJoinDate').value;
+                const payment = parseFloat(document.getElementById('memberPayment').value);
+                const attendanceDays = parseInt(document.getElementById('memberAttendance').value);
+                const beltLevel = document.getElementById('memberBelt').value;
+                const examDate = document.getElementById('memberExamDate').value;
+                
+                // إنشاء عضو جديد
+                const newMember = {
+                    id: DataManager.generateId(members),
+                    name: name,
+                    joinDate: joinDate,
+                    payment: payment,
+                    attendanceDays: attendanceDays,
+                    beltLevel: beltLevel,
+                    lastExamDate: examDate
+                };
+                
+                // إضافة العضو إلى القائمة
+                members.push(newMember);
+                
+                // حفظ البيانات
+                if (DataManager.saveMembers(members)) {
+                    // إعادة تحميل الأعضاء
+                    loadMembers();
+                    
+                    // إعادة تعيين النموذج وإخفاؤه
+                    this.reset();
+                    hideAddMemberForm();
+                    
+                    alert('تم إضافة العضو بنجاح!');
+                } else {
+                    alert('حدث خطأ أثناء حفظ بيانات العضو!');
+                }
+            });
+            
+            // إضافة مستمع حدث للنموذج لإضافة مصروف جديد
+            document.getElementById('addExpenseForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const amount = parseFloat(document.getElementById('expenseAmount').value);
+                const date = document.getElementById('expenseDate').value;
+                const category = document.getElementById('expenseCategory').value;
+                const description = document.getElementById('expenseDescription').value;
+                
+                // إنشاء مصروف جديد
+                const newExpense = {
+                    id: DataManager.generateId(expenses),
+                    amount: amount,
+                    date: date,
+                    category: category,
+                    description: description
+                };
+                
+                // إضافة المصروف إلى القائمة
+                expenses.push(newExpense);
+                
+                // حفظ البيانات
+                if (DataManager.saveExpenses(expenses)) {
+                    // إعادة تحميل المصروفات
+                    loadExpenses();
+                    
+                    // إعادة تعيين النموذج
+                    this.reset();
+                    
+                    alert('تم إضافة المصروف بنجاح!');
+                } else {
+                    alert('حدث خطأ أثناء حفظ بيانات المصروف!');
+                }
+            });
+            
+            // تعيين التاريخ الحالي كقيمة افتراضية لتاريخ المصروف
+            document.getElementById('expenseDate').valueAsDate = new Date();
+            document.getElementById('memberJoinDate').valueAsDate = new Date();
+            document.getElementById('memberExamDate').valueAsDate = new Date();
+        });
+    </script>
+</body>
+</html>
